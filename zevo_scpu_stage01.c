@@ -1,4 +1,7 @@
-/* zevo_scpu_stage01.c - Loads Stages 02/03/04 (2048B CD or 512B disk) & enters PM32 */
+/* zevo_scpu_stage01.c - Loads Stages 02/03/04 (2048B El Torito CD,
+ * 512B EDD LBA, or 512B CHS) and performs a single transition into
+ * 32-bit protected mode -> stage02_entry.
+ */
 
 extern void stage02_entry(void);
 
@@ -18,10 +21,13 @@ __attribute__((section(".stage01_entry"), naked, used)) void stage01_entry(void)
 			"    movw $0x7C00, %%sp\n\t"
 			"    cld\n\t"
 
+			/* Preserve boot drive DL if non-zero */
 			"    testb %%dl, %%dl\n\t"
 			"    jz   .L_s01_keep_dl\n\t"
 			"    movb %%dl, 0x0500\n\t"
 			".L_s01_keep_dl:\n\t"
+
+			/* Diagnostic marker '1' and "S1" on VGA + COM1 */
 			"    movb $'1', 0x0501\n\t"
 			"    movw $0x1F53, %%ax\n\t"
 			"    movw $0x1F31, %%bx\n\t"
@@ -41,7 +47,17 @@ __attribute__((section(".stage01_entry"), naked, used)) void stage01_entry(void)
 			"    outb %%al, $0x92\n\t"
 			".L_s01_a20_ready:\n\t"
 
-			/* Probe INT 13h EDD extensions (AH=41h, BX=0x55AA) */
+			/* Load GDT early while still in 16-bit real mode */
+			"    lgdtl .L_s01_gdt_ptr\n\t"
+
+			/* Initialize Stage 04 copy counter [0x0542] = 0 */
+			"    movl $0, 0x0542\n\t"
+
+			/* El Torito no-emulation flag set by Stage 00 at 0x0506 */
+			"    cmpb $1, 0x0506\n\t"
+			"    je   .L_s01_check_edd_cd\n\t"
+
+			/* Probe INT 13h EDD extensions (AH=41h, BX=0x55AA) for 512B disk */
 			"    movb $0x41, %%ah\n\t"
 			"    movw $0x55AA, %%bx\n\t"
 			"    movb 0x0500, %%dl\n\t"
@@ -51,12 +67,27 @@ __attribute__((section(".stage01_entry"), naked, used)) void stage01_entry(void)
 			"    jne  .L_s01_chs_fallback\n\t"
 			"    testw $0x0001, %%cx\n\t"
 			"    jz   .L_s01_chs_fallback\n\t"
+			"    jmp  .L_s01_edd512_path\n\t"
 
-			"    cmpb $1, 0x0506\n\t"
-			"    je   .L_s01_edd_cd2048\n\t"
+			".L_s01_check_edd_cd:\n\t"
+			"    movb $0x41, %%ah\n\t"
+			"    movw $0x55AA, %%bx\n\t"
+			"    movb 0x0500, %%dl\n\t"
+			"    int  $0x13\n\t"
+			"    jc   .L_s01_err_disk16\n\t"
+			"    cmpw $0xAA55, %%bx\n\t"
+			"    jne  .L_s01_err_disk16\n\t"
+			"    testw $0x0001, %%cx\n\t"
+			"    jz   .L_s01_err_disk16\n\t"
+			"    jmp  .L_s01_edd_cd2048\n\t"
 
-			/* --- 512B EDD LBA Path --- */
-			/* Stage 02: LBA 66 (0x8400 / 512), 48 sec (24 KiB) -> 0x1000:0000 */
+			/* ----------------------------------------------------------------- */
+			/* Path 1: 512B EDD LBA Path (for raw binary /dev/sda or disk image)  */
+			/* Stage 02 @ 0x8400 = LBA 66 (48 sectors = 24576 B) -> 0x10000    */
+			/* Stage 03 @ 0x18400 = LBA 194 (64 sectors = 32768 B) -> 0x20000  */
+			/* Stage 04 @ 0xF8400 = LBA 1986 + 64*k (4 x 64 sectors = 131072 B) */
+			/* ----------------------------------------------------------------- */
+			".L_s01_edd512_path:\n\t"
 			"    movl $66, %%eax\n\t"
 			"    movw $48, %%cx\n\t"
 			"    movw $0x1000, %%di\n\t"
@@ -64,7 +95,6 @@ __attribute__((section(".stage01_entry"), naked, used)) void stage01_entry(void)
 			"    callw .L_s01_read_edd\n\t"
 			"    jc   .L_s01_err_disk16\n\t"
 
-			/* Stage 03: LBA 194 (0x18400 / 512), 64 sec (32 KiB) -> 0x2000:0000 */
 			"    movl $194, %%eax\n\t"
 			"    movw $64, %%cx\n\t"
 			"    movw $0x2000, %%di\n\t"
@@ -72,9 +102,7 @@ __attribute__((section(".stage01_entry"), naked, used)) void stage01_entry(void)
 			"    callw .L_s01_read_edd\n\t"
 			"    jc   .L_s01_err_disk16\n\t"
 
-			/* Stage 04 (128 KiB = 4 x 32 KiB chunks starting at 512B LBA 1986) */
 			"    movw $0x0000, 0x0540\n\t"
-			"    movl $0, 0x0542\n\t"
 			".L_s01_edd512_s04_loop:\n\t"
 			"    movl 0x0542, %%eax\n\t"
 			"    shll $6, %%eax\n\t"
@@ -84,54 +112,61 @@ __attribute__((section(".stage01_entry"), naked, used)) void stage01_entry(void)
 			"    xorw %%bx, %%bx\n\t"
 			"    callw .L_s01_read_edd\n\t"
 			"    jc   .L_s01_err_disk16\n\t"
-			"    callw .L_s01_pm32_copy_s04_chunk\n\t"
+			"    callw .L_s01_stage_s04_chunk\n\t"
 			"    cmpl $4, 0x0542\n\t"
 			"    jb   .L_s01_edd512_s04_loop\n\t"
 			"    jmp  .L_s01_enter_pm32\n\t"
 
-			/* --- 2048B El Torito No-Emulation CD LBA Path (base LBA at 0x0508) --- */
+			/* ----------------------------------------------------------------- */
+			/* Path 2: 2048B El Torito No-Emulation CD LBA Path (base at 0x0508) */
+			/* Inside /boot/kernel.bin, stages sit at +0x400 inside 2048B blocks */
+			/* ----------------------------------------------------------------- */
 			".L_s01_edd_cd2048:\n\t"
-			/* Stage 02: 13 x 2048B blocks from base+16 -> 0x5000, copy 24576B from 0x5400 -> 0x10000 */
 			"    movl $16, %%eax\n\t"
 			"    addl 0x0508, %%eax\n\t"
 			"    movw $13, %%cx\n\t"
-			"    xorw %%di, %%di\n\t"
-			"    movw $0x5000, %%bx\n\t"
+			"    movw $0x5000, %%di\n\t"
+			"    xorw %%bx, %%bx\n\t"
 			"    callw .L_s01_read_edd\n\t"
 			"    jc   .L_s01_err_disk16\n\t"
 			"    pushw %%si\n\t"
+			"    pushw %%ds\n\t"
+			"    movw $0x5000, %%ax\n\t"
+			"    movw %%ax, %%ds\n\t"
 			"    movw $0x1000, %%ax\n\t"
 			"    movw %%ax, %%es\n\t"
 			"    xorw %%di, %%di\n\t"
-			"    movw $0x5400, %%si\n\t"
+			"    movw $0x0400, %%si\n\t"
 			"    movw $(24576 / 2), %%cx\n\t"
 			"    rep  movsw\n\t"
+			"    popw %%ds\n\t"
 			"    xorw %%ax, %%ax\n\t"
 			"    movw %%ax, %%es\n\t"
 			"    popw %%si\n\t"
 
-			/* Stage 03: 17 x 2048B blocks from base+48 -> 0x5000, copy 32768B from 0x5400 -> 0x20000 */
 			"    movl $48, %%eax\n\t"
 			"    addl 0x0508, %%eax\n\t"
 			"    movw $17, %%cx\n\t"
-			"    xorw %%di, %%di\n\t"
-			"    movw $0x5000, %%bx\n\t"
+			"    movw $0x5000, %%di\n\t"
+			"    xorw %%bx, %%bx\n\t"
 			"    callw .L_s01_read_edd\n\t"
 			"    jc   .L_s01_err_disk16\n\t"
 			"    pushw %%si\n\t"
+			"    pushw %%ds\n\t"
+			"    movw $0x5000, %%ax\n\t"
+			"    movw %%ax, %%ds\n\t"
 			"    movw $0x2000, %%ax\n\t"
 			"    movw %%ax, %%es\n\t"
 			"    xorw %%di, %%di\n\t"
-			"    movw $0x5400, %%si\n\t"
+			"    movw $0x0400, %%si\n\t"
 			"    movw $(32768 / 2), %%cx\n\t"
 			"    rep  movsw\n\t"
+			"    popw %%ds\n\t"
 			"    xorw %%ax, %%ax\n\t"
 			"    movw %%ax, %%es\n\t"
 			"    popw %%si\n\t"
 
-			/* Stage 04 (128 KiB = 4 x 32 KiB chunks starting at rel block 496 + 0x400 offset) */
 			"    movw $0x0400, 0x0540\n\t"
-			"    movl $0, 0x0542\n\t"
 			".L_s01_cd2048_s04_loop:\n\t"
 			"    movl 0x0542, %%eax\n\t"
 			"    shll $4, %%eax\n\t"
@@ -142,12 +177,14 @@ __attribute__((section(".stage01_entry"), naked, used)) void stage01_entry(void)
 			"    xorw %%bx, %%bx\n\t"
 			"    callw .L_s01_read_edd\n\t"
 			"    jc   .L_s01_err_disk16\n\t"
-			"    callw .L_s01_pm32_copy_s04_chunk\n\t"
+			"    callw .L_s01_stage_s04_chunk\n\t"
 			"    cmpl $4, 0x0542\n\t"
 			"    jb   .L_s01_cd2048_s04_loop\n\t"
 			"    jmp  .L_s01_enter_pm32\n\t"
 
-			/* --- 512B CHS Fallback Path --- */
+			/* ----------------------------------------------------------------- */
+			/* Path 3: 512B CHS Fallback Path                                    */
+			/* ----------------------------------------------------------------- */
 			".L_s01_chs_fallback:\n\t"
 			"    movw $18, 0x0530\n\t"
 			"    movw $2,  0x0532\n\t"
@@ -180,7 +217,6 @@ __attribute__((section(".stage01_entry"), naked, used)) void stage01_entry(void)
 			"    jc   .L_s01_err_disk16\n\t"
 
 			"    movw $0x0000, 0x0540\n\t"
-			"    movl $0, 0x0542\n\t"
 			".L_s01_chs_s04_loop:\n\t"
 			"    movw 0x0542, %%ax\n\t"
 			"    shlw $6, %%ax\n\t"
@@ -190,10 +226,13 @@ __attribute__((section(".stage01_entry"), naked, used)) void stage01_entry(void)
 			"    movw $64, %%cx\n\t"
 			"    callw .L_s01_read_chs_loop\n\t"
 			"    jc   .L_s01_err_disk16\n\t"
-			"    callw .L_s01_pm32_copy_s04_chunk\n\t"
+			"    callw .L_s01_stage_s04_chunk\n\t"
 			"    cmpl $4, 0x0542\n\t"
 			"    jb   .L_s01_chs_s04_loop\n\t"
 
+			/* ----------------------------------------------------------------- */
+			/* Single PM32 Transition: Copy all 4 staged Stage 04 chunks and jump */
+			/* ----------------------------------------------------------------- */
 			".L_s01_enter_pm32:\n\t"
 			"    cli\n\t"
 			"    lgdtl .L_s01_gdt_ptr\n\t"
@@ -202,66 +241,44 @@ __attribute__((section(".stage01_entry"), naked, used)) void stage01_entry(void)
 			"    movl %%eax, %%cr0\n\t"
 			"    ljmpl $0x08, $.L_s01_pm32_entry\n\t"
 
-			/* Helper: copy 32768B from (0x00030000 + [0x0540]) to (0x00100000 + [0x0542]*32768),
-			 * increment [0x0542], return to RM16, and retw.
+			/* Real-mode helper: copy 32768B from 0x3000:[0x0540] into staging
+			 * slots at 0x4000:0000 .. 0x5800:0000 (0x40000..0x5FFFF).
 			 */
-			".L_s01_pm32_copy_s04_chunk:\n\t"
-			"    cli\n\t"
-			"    movw %%sp, 0x0546\n\t"
-			"    lgdtl .L_s01_gdt_ptr\n\t"
-			"    movl %%cr0, %%eax\n\t"
-			"    orl  $0x00000001, %%eax\n\t"
-			"    movl %%eax, %%cr0\n\t"
-			"    ljmpl $0x08, $.L_s01_helper_pm32\n\t"
+			".L_s01_stage_s04_chunk:\n\t"
+			"    pushw %%ax\n\t"
+			"    pushw %%bx\n\t"
+			"    pushw %%cx\n\t"
+			"    pushw %%dx\n\t"
+			"    pushw %%si\n\t"
+			"    pushw %%di\n\t"
+			"    pushw %%ds\n\t"
+			"    pushw %%es\n\t"
 
-			".code32\n\t"
-			".L_s01_helper_pm32:\n\t"
-			"    movw $0x10, %%ax\n\t"
-			"    movw %%ax, %%ds\n\t"
+			"    movw 0x0542, %%ax\n\t"
+			"    shlw $11, %%ax\n\t"
+			"    addw $0x4000, %%ax\n\t"
 			"    movw %%ax, %%es\n\t"
-			"    movw %%ax, %%fs\n\t"
-			"    movw %%ax, %%gs\n\t"
-			"    movw %%ax, %%ss\n\t"
-			"    movl $0x00007000, %%esp\n\t"
-			"    cld\n\t"
 
-			"    xorl %%esi, %%esi\n\t"
 			"    movw 0x0540, %%si\n\t"
-			"    addl $0x00030000, %%esi\n\t"
-
-			"    movl 0x0542, %%edi\n\t"
-			"    shll $15, %%edi\n\t"
-			"    addl $0x00100000, %%edi\n\t"
-
-			"    movl $(32768 / 4), %%ecx\n\t"
-			"    rep  movsl\n\t"
-			"    incl 0x0542\n\t"
-
-			"    ljmpl $0x18, $.L_s01_helper_pm16\n\t"
-
-			".code16\n\t"
-			".L_s01_helper_pm16:\n\t"
-			"    movw $0x20, %%ax\n\t"
+			"    movw $0x3000, %%ax\n\t"
 			"    movw %%ax, %%ds\n\t"
-			"    movw %%ax, %%es\n\t"
-			"    movw %%ax, %%fs\n\t"
-			"    movw %%ax, %%gs\n\t"
-			"    movw %%ax, %%ss\n\t"
+			"    xorw %%di, %%di\n\t"
+			"    movw $(32768 / 2), %%cx\n\t"
+			"    rep  movsw\n\t"
 
-			"    movl %%cr0, %%eax\n\t"
-			"    andl $0xFFFFFFFE, %%eax\n\t"
-			"    movl %%eax, %%cr0\n\t"
-			"    ljmpw $0x0000, $.L_s01_helper_rm16\n\t"
-
-			".L_s01_helper_rm16:\n\t"
 			"    xorw %%ax, %%ax\n\t"
 			"    movw %%ax, %%ds\n\t"
 			"    movw %%ax, %%es\n\t"
-			"    movw %%ax, %%fs\n\t"
-			"    movw %%ax, %%gs\n\t"
-			"    movw %%ax, %%ss\n\t"
-			"    movw 0x0546, %%sp\n\t"
-			"    cld\n\t"
+			"    incl 0x0542\n\t"
+
+			"    popw %%es\n\t"
+			"    popw %%ds\n\t"
+			"    popw %%di\n\t"
+			"    popw %%si\n\t"
+			"    popw %%dx\n\t"
+			"    popw %%cx\n\t"
+			"    popw %%bx\n\t"
+			"    popw %%ax\n\t"
 			"    retw\n\t"
 
 			/* EAX = start LBA, CX = block/sector count, DI = segment, BX = offset */
@@ -375,6 +392,12 @@ __attribute__((section(".stage01_entry"), naked, used)) void stage01_entry(void)
 			"    movw %%ax, %%ss\n\t"
 			"    movl $0x00007C00, %%esp\n\t"
 			"    cld\n\t"
+
+			/* Copy all 4 staged 32 KiB chunks (0x40000..0x5FFFF) to 0x00100000 */
+			"    movl $0x00040000, %%esi\n\t"
+			"    movl $0x00100000, %%edi\n\t"
+			"    movl $(131072 / 4), %%ecx\n\t"
+			"    rep  movsl\n\t"
 
 			"    movb $'P', 0x0501\n\t"
 			"    movw $0x2F50, 0x000B8010\n\t"
