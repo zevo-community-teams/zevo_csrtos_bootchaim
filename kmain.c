@@ -3,6 +3,7 @@
 #define COM1_THR ((unsigned short)0x03F8U)
 #define COM1_LSR ((unsigned short)0x03FDU)
 #define VGA_TEXT_BASE ((volatile unsigned short *)0x000B8000UL)
+#define BOOT_STAGE_STATUS_ADDR (0x00000501UL)
 
 /* External linker symbol declarations */
 extern void kmain(void);
@@ -27,6 +28,15 @@ static unsigned char io_inb(unsigned short port) {
 	return ret;
 }
 
+static void mem_write_u8(unsigned long addr, unsigned char val) {
+	__asm__ __volatile__ (
+			"movb %b1, (%0)"
+			:
+			: "r" (addr), "q" (val)
+			: "memory"
+	);
+}
+
 static void serial_putc(char c) {
 	while ((io_inb(COM1_LSR) & (unsigned char) 0x20U) == 0U) {
 		/* wait for Transmitter Holding Register empty */
@@ -43,9 +53,7 @@ static void serial_puts(const char *s) {
 }
 
 void kmain(void) {
-	volatile unsigned char *status_ptr = (volatile unsigned char*) 0x00000501UL;
-
-	*status_ptr = (unsigned char) 'K';
+	mem_write_u8(BOOT_STAGE_STATUS_ADDR, (unsigned char) 'K');
 	VGA_TEXT_BASE[16] = (unsigned short) 0x2F4BU; /* 'K' */
 	VGA_TEXT_BASE[17] = (unsigned short) 0x2F36U; /* '6' */
 
