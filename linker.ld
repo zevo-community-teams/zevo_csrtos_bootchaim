@@ -12,11 +12,11 @@ STAGE04_SIZE = 131072;    /* 0x00100000 .. 0x00120000 (128 KiB = 4 x 32 KiB)    
 
 PHDRS
 {
-	stage00_phdr PT_LOAD FLAGS(7);
-	stage01_phdr PT_LOAD FLAGS(7);
-	stage02_phdr PT_LOAD FLAGS(7);
-	stage03_phdr PT_LOAD FLAGS(7);
-	stage04_phdr PT_LOAD FLAGS(7);
+	stage00_phdr PT_LOAD FLAGS(5);
+	stage01_phdr PT_LOAD FLAGS(5);
+	stage02_phdr PT_LOAD FLAGS(5);
+	stage03_phdr PT_LOAD FLAGS(5);
+	stage04_phdr PT_LOAD FLAGS(5);
 }
 
 SECTIONS
