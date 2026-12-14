@@ -2,7 +2,7 @@
 
 ### (The Zevo Team Members Collaborators : Acknowledgments)
 
-#### Configurations (Fedora 45 - Eclipse IDE CDT - The Gnu ELF Tools)
+#### Fedora 45 - Eclipse IDE CDT - The Gnu ELF Tools - Bash Terminal
 
 ```text
 
@@ -36,11 +36,114 @@ gcc -c -m64 -mcmodel=kernel -march=znver2 -mtune=znver2 -mstackrealign -ffreesta
 
 ld -m elf_x86_64
 
--no-pie -z max-page-size=0x1000 -z defs -T "/home/evolutia/Projects/zevo_csrtos/src/resources/linker64.ld"
+-no-pie -z max-page-size=0x1000 -z defs -T "/home/evolutia/Projects/zevo-csrtos/src/resources/linker64.ld"
 
-objcopy -O binary /home/evolutia/Projects/zevo_csrtos/Debug/zevo_csrtos /home/evolutia/Projects/zevo_csrtos/Debug/zevo_csrtos.bin
+objcopy -O binary /home/evolutia/Projects/zevo-csrtos/Debug/zevo-csrtos /home/evolutia/Projects/zevo-csrtos/Debug/zevo-csrtos.bin
+
+---
 
 **GCC Assembly**: Obs: If necessary
+
+
+---
+
+evolutia@fedora:~/Projects/zevo-csrtos$ qemu-system-x86_64 \
+    -drive file=Debug/zevo-csrtos.bin,format=raw,if=floppy,index=0 \
+    -m 512 \
+    -cpu host \
+    -enable-kvm \
+    -no-reboot \
+    -no-shutdown \
+    -serial file:Debug/serial.log \
+    -display gtk,zoom-to-fit=on
+    
+---    
+    
+evolutia@fedora:~/Projects/zevo-csrtos$ cat Debug/serial.log
+
+---    
+    
+evolutia@fedora:~/Projects/zevo-csrtos$ qemu-system-x86_64 \
+    -drive file=Debug/zevo-csrtos.bin,format=raw,if=ide,index=0 \
+    -m 512 \
+    -cpu host \
+    -enable-kvm \
+    -no-reboot \
+    -no-shutdown \
+    -serial file:Debug/serial.log \
+    -display gtk,zoom-to-fit=on
+
+---
+
+evolutia@fedora:~/Projects/zevo-csrtos$ mkdir -p iso_root/boot && \
+cp Debug/zevo-csrtos.bin iso_root/kernel.bin && \
+xorriso -as mkisofs \
+    -iso-level 3 \
+    -full-iso9660-filenames \
+    -volid "CSRTOS" \
+    -eltorito-boot kernel.bin \
+    -eltorito-catalog boot/boot.catalog \
+    -no-emul-boot \
+    -boot-load-size 4 \
+    -isohybrid-mbr iso_root/kernel.bin \
+    -output csrtos.iso \
+    iso_root/
+    
+---
+
+evolutia@fedora:~/Projects/zevo-csrtos$ xorriso -indev csrtos.iso -boot_image any show_status
+
+---
+
+evolutia@fedora:~/Projects/zevo-csrtos$ xorriso -indev csrtos.iso -report_el_torito plain
+
+---
+
+evolutia@fedora:~/Projects/zevo-csrtos$ xorriso -indev csrtos.iso -toc
+
+---
+
+evolutia@fedora:~/Projects/zevo-csrtos$ qemu-system-x86_64 \
+    -drive file=csrtos.iso,format=raw,media=cdrom \
+    -m 512 \
+    -cpu host \
+    -enable-kvm \
+    -smp cores=4,threads=1 \
+    -no-reboot \
+    -no-shutdown \
+    -vga std \
+    -display gtk,zoom-to-fit=on \
+    -d int,cpu_reset,in_asm,cpu,exec \
+    -D Debug/qemude.log \
+    -serial file:Debug/serial.log
+    
+---
+
+evolutia@fedora:~/Projects/zevo-csrtos$ lsblk
+
+---
+
+evolutia@fedora:~/Projects/zevo-csrtos$ sudo dd if=csrtos.iso of=/dev/sda bs=4M status=progress conv=fsync
+
+---
+
+evolutia@fedora:~/Projects/zevo-csrtos$ sudo qemu-system-x86_64 \
+    -drive file=/dev/sda1,format=raw,if=ide,snapshot=on \
+    -boot order=c \
+    -m 512 \
+    -cpu host \
+    -enable-kvm \
+    -no-reboot \
+    -no-shutdown \
+    -d int,cpu_reset \
+    -D Debug/qemude.log \
+    -serial file:Debug/serial.log \
+    -display gtk
+---
+
+evolutia@fedora:~/Projects/zevo-csrtos$ tail -n 40 Debug/qemude.log
+
+---
 
 ```
 
