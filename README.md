@@ -331,7 +331,6 @@ evolutia@fedora:~/Projects/zevo-csrtos$ sudo qemu-system-x86_64 \
     -no-shutdown \
     -d int,cpu_reset \
     -D Debug/qemude.log \
-    -serial file:Debug/serial.log \
     -display gtk
 
 ---
