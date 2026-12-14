@@ -1,3 +1,72 @@
+## Zevo Csrtos Directories Tree
+
+```text
+
+evolutia@fedora:~/Projects/zevo_csrtos$ tree
+.
+├── Debug
+│   ├── makefile
+│   ├── sources.mk
+│   ├── src
+│   │   ├── kmain.d
+│   │   ├── kmain.o
+│   │   ├── ring-boot
+│   │   │   └── sources
+│   │   │       ├── subdir.mk
+│   │   │       ├── zevo_scpu_stage00.d
+│   │   │       ├── zevo_scpu_stage00.o
+│   │   │       ├── zevo_scpu_stage01.d
+│   │   │       ├── zevo_scpu_stage01.o
+│   │   │       ├── zevo_scpu_stage02.d
+│   │   │       ├── zevo_scpu_stage02.o
+│   │   │       ├── zevo_scpu_stage03.d
+│   │   │       └── zevo_scpu_stage03.o
+│   │   ├── ring-zero
+│   │   │   └── sources
+│   │   │       ├── subdir.mk
+│   │   │       ├── zevo_scpu_plasticity.d
+│   │   │       └── zevo_scpu_plasticity.o
+│   │   └── subdir.mk
+│   ├── zevo_csrtos
+│   └── zevo_csrtos.bin
+└── src
+    ├── kmain.c
+    ├── resources
+    │   ├── docs
+    │   ├── linker64.ld
+    │   └── scripts
+    ├── ring-boot
+    │   ├── headers
+    │   └── sources
+    │       ├── zevo_scpu_stage00.c
+    │       ├── zevo_scpu_stage01.c
+    │       ├── zevo_scpu_stage02.c
+    │       └── zevo_scpu_stage03.c
+    ├── ring-one
+    │   ├── headers
+    │   └── sources
+    ├── ring-test
+    │   ├── headers
+    │   └── sources
+    ├── ring-tree
+    │   ├── headers
+    │   └── sources
+    ├── ring-two
+    │   ├── headers
+    │   └── sources
+    └── ring-zero
+        ├── headers
+        │   ├── zevo_scpu_governor.h
+        │   └── zevo_scpu_plasticity.h
+        └── sources
+            └── zevo_scpu_plasticity.c
+
+29 directories, 28 files
+
+``` 
+
+---
+
 #### The Zevo Spiking Projects (Fedora 45 - Eclipse IDE CDT - The Gnu ELF Tools)
 
 ```text
