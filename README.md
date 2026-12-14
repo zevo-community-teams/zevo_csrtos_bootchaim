@@ -1,4 +1,4 @@
-### The Zevo Spiking Projects (Fedora 45 - Eclipse IDE CDT - The Gnu ELF Tools - GCC)
+#### The Zevo Spiking Projects (Fedora 45 - Eclipse IDE CDT - The Gnu ELF Tools)
 
 ```text
 
