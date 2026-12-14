@@ -9,7 +9,7 @@
 0  $
 1  $ sudo passwd root
 2  $ sudo dnf install gcc binutils make gdb glibc-devel elfutils
-3  $ grep -E '^(flags|svm|vmx).*?(vmx|svm)' /proc/cpuinfo (or lscpu | grep -i virtualization
+3  $ grep -E '^(flags|svm|vmx).*?(vmx|svm)' /proc/cpuinfo or lscpu | grep -i virtualization
 4  $ clear
 5  $ grep -E '^(flags|svm|vmx).*?(vmx|svm)' /proc/cpuinfo
 6  $ lscpu | grep -i virtualization
