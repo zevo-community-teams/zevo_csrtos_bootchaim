@@ -2,9 +2,9 @@
 
 ### (The Zevo Team Members Collaborators : Acknowledgments)
 
-#### Fedora 45 - Eclipse IDE CDT - The Gnu ELF Tools - Bash Terminal
-
 ```text
+
+Fedora 45 - Eclipse IDE CDT - The Gnu ELF Tools - Bash Terminal
 
 0  $
 1  $ sudo passwd root
