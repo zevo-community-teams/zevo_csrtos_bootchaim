@@ -1,4 +1,4 @@
-## Zevo Csrtos Directories Tree
+## Zevo csrtos Directories Tree
 
 ```text
 
