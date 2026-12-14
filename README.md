@@ -1,4 +1,4 @@
-## The Zevo Spiking Projects (Acknowledgments : The Zevo Team Members Collaborators)
+### The Zevo Spiking Projects (Acknowledgments : The Zevo Team Members Collaborators)
 
 #### Configurations (Fedora 45 - Eclipse IDE CDT - The Gnu ELF Tools)
 
