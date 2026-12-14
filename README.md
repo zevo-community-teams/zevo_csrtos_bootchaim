@@ -49,7 +49,7 @@ https://github.com/user-attachments/assets/0d4fa4dc-c0ba-4860-8bcc-565902fd00b4
 
 ---
 
-# The El Torito No-Emulation Boot Chain Baremetal x86-64 system
+### The El Torito No-Emulation Boot Chain Baremetal x86-64 system
 
 ## Abstract
 
