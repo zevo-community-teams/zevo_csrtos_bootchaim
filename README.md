@@ -1,3 +1,47 @@
+#### The Zevo Spiking Projects (Zevo team collaborators)
+
+#### Configurations (Fedora 45 - Eclipse IDE CDT - The Gnu ELF Tools)
+
+```text
+
+0  $
+1  $ sudo passwd root
+2  $ sudo dnf install gcc binutils make gdb glibc-devel elfutils
+3  $ grep -E '^(flags|svm|vmx).*?(vmx|svm)' /proc/cpuinfo (or lscpu | grep -i virtualization
+4  $ clear
+5  $ grep -E '^(flags|svm|vmx).*?(vmx|svm)' /proc/cpuinfo
+6  $ lscpu | grep -i virtualization
+7  $ sudo dnf install @virtualization virt-manager
+8  $ qemu-system-x86_64 --version
+9  $ sudo systemctl enable --now libvirtd
+10  $ systemctl is-active libvirtd
+11  $ lsmod | grep kvm
+12  $ ls -l /dev/kvm
+
+---
+
+**GCC C Compilier**:
+
+gcc -c -m64 -mcmodel=kernel -march=znver2 -mtune=znver2 -mstackrealign -ffreestanding -fno-stack-protector -mno-red-zone -fno-builtin -fno-pie -fno-pic -fno-asynchronous-unwind-tables -fno-omit-frame-pointer -fno-tree-loop-distribute-patterns
+
+-c -fmessage-length=0 -Wlong-long -Woverlength-strings
+
+---
+
+**GCC C Linker**:
+
+---
+
+ld -m elf_x86_64
+
+-no-pie -z max-page-size=0x1000 -z defs -T "/home/evolutia/Projects/zevo_csrtos/src/resources/linker64.ld"
+
+objcopy -O binary /home/evolutia/Projects/zevo_csrtos/Debug/zevo_csrtos /home/evolutia/Projects/zevo_csrtos/Debug/zevo_csrtos.bin
+
+**GCC Assembly**: Obs: If necessary
+
+```
+
 ## Zevo csrtos Directories Tree
 
 ```text
@@ -64,50 +108,6 @@ evolutia@fedora:~/Projects/zevo_csrtos$ tree
 29 directories, 28 files
 
 ``` 
-
----
-
-#### The Zevo Spiking Projects (Fedora 45 - Eclipse IDE CDT - The Gnu ELF Tools)
-
-```text
-
-0  $
-1  $ sudo passwd root
-2  $ sudo dnf install gcc binutils make gdb glibc-devel elfutils
-3  $ grep -E '^(flags|svm|vmx).*?(vmx|svm)' /proc/cpuinfo (or lscpu | grep -i virtualization
-4  $ clear
-5  $ grep -E '^(flags|svm|vmx).*?(vmx|svm)' /proc/cpuinfo
-6  $ lscpu | grep -i virtualization
-7  $ sudo dnf install @virtualization virt-manager
-8  $ qemu-system-x86_64 --version
-9  $ sudo systemctl enable --now libvirtd
-10  $ systemctl is-active libvirtd
-11  $ lsmod | grep kvm
-12  $ ls -l /dev/kvm
-
----
-
-**GCC C Compilier**:
-
-gcc -c -m64 -mcmodel=kernel -march=znver2 -mtune=znver2 -mstackrealign -ffreestanding -fno-stack-protector -mno-red-zone -fno-builtin -fno-pie -fno-pic -fno-asynchronous-unwind-tables -fno-omit-frame-pointer -fno-tree-loop-distribute-patterns
-
--c -fmessage-length=0 -Wlong-long -Woverlength-strings
-
----
-
-**GCC C Linker**:
-
----
-
-ld -m elf_x86_64
-
--no-pie -z max-page-size=0x1000 -z defs -T "/home/evolutia/Projects/zevo_csrtos/src/resources/linker64.ld"
-
-objcopy -O binary /home/evolutia/Projects/zevo_csrtos/Debug/zevo_csrtos /home/evolutia/Projects/zevo_csrtos/Debug/zevo_csrtos.bin
-
-**GCC Assembly**: Obs: If necessary
-
-```
 
 ---
 
