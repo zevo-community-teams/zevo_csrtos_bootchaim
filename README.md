@@ -1,8 +1,10 @@
----
-
-# The Zevo Spiking Projects (Fedora 45 - Eclipse IDE CDT - Gnu ELF Tools
+# The Zevo Spiking Projects (Fedora 45 - Eclipse IDE CDT - The Gnu ELF Tools - GCC)
 
 ```text
+
+$ sudo dnf install gcc binultis make gdb glibc-devel eflutils 
+
+---
 
 **GCC C Compilier**:
 
