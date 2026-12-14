@@ -320,7 +320,7 @@ evolutia@fedora:~/Projects/zevo-csrtos$ sudo dd if=csrtos.iso of=/dev/sda bs=4M 
 ---
 
 evolutia@fedora:~/Projects/zevo-csrtos$ sudo qemu-system-x86_64 \
-    -drive file=/dev/sda,format=raw,snapshot=on \
+    -drive file=/dev/sda1,format=raw,snapshot=on \
     -boot order=c \
     -m 512 \
     -no-reboot \
