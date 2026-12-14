@@ -1,6 +1,33 @@
 ---
 
-# The Zevo Projects
+# The Zevo Spiking Projects (Fedora 45 - Eclipse IDE CDT - Gnu ELF Tools
+
+```text
+
+**GCC C Compilier**:
+
+gcc -c -m64 -mcmodel=kernel -march=znver2 -mtune=znver2 -mstackrealign -ffreestanding -fno-stack-protector -mno-red-zone -fno-builtin -fno-pie -fno-pic -fno-asynchronous-unwind-tables -fno-omit-frame-pointer -fno-tree-loop-distribute-patterns
+
+-c -fmessage-length=0 -Wlong-long -Woverlength-strings
+
+---
+
+**GCC C Linker**:
+
+ld -m elf_x86_64
+
+-no-pie -z max-page-size=0x1000 -z defs -T "/home/evolutia/Projects/zevo_csrtos/src/resources/linker64.ld"
+
+-O binary /home/evolutia/Projects/zevo_csrtos/Debug/zevo_csrtos /home/evolutia/Projects/zevo_csrtos/Debug/zevo_csrtos.bin
+
+**GCC Assembly**: Obs: If necessary
+
+``` 
+---
+
+https://github.com/user-attachments/assets/a385a3db-dc29-46f2-bee9-e0c956659017
+
+---
 
 https://github.com/user-attachments/assets/0d4fa4dc-c0ba-4860-8bcc-565902fd00b4
 
