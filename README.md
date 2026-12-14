@@ -28,11 +28,13 @@ gcc -c -m64 -mcmodel=kernel -march=znver2 -mtune=znver2 -mstackrealign -ffreesta
 
 **GCC C Linker**:
 
+---
+
 ld -m elf_x86_64
 
 -no-pie -z max-page-size=0x1000 -z defs -T "/home/evolutia/Projects/zevo_csrtos/src/resources/linker64.ld"
 
--O binary /home/evolutia/Projects/zevo_csrtos/Debug/zevo_csrtos /home/evolutia/Projects/zevo_csrtos/Debug/zevo_csrtos.bin
+objcopy -O binary /home/evolutia/Projects/zevo_csrtos/Debug/zevo_csrtos /home/evolutia/Projects/zevo_csrtos/Debug/zevo_csrtos.bin
 
 **GCC Assembly**: Obs: If necessary
 
