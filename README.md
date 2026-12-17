@@ -1,4 +1,4 @@
-### (The Zevo Team Members Collaborators : Acknowledgments)
+### The Zevo Spiking Gnu Team Members Collaborators 
 
 ---
 
