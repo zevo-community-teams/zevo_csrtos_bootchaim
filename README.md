@@ -2,6 +2,10 @@
 
 ### (The Zevo Team Members Collaborators : Acknowledgments)
 
+https://github.com/user-attachments/assets/e28b6732-7021-4f39-bac2-4fb05ada94c3
+
+---
+
 ```text
 
 Fedora 45 - Eclipse IDE CDT - The Gnu ELF Tools - Bash Terminal
