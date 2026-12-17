@@ -1,6 +1,10 @@
-## The Zevo Spiking Projects
-
 ### (The Zevo Team Members Collaborators : Acknowledgments)
+
+---
+
+<img width="832" height="448" alt="OHZ0NJih" src="https://github.com/user-attachments/assets/b28a782e-83d3-4e19-9e7f-2862e41947ef" />
+
+---
 
 https://github.com/user-attachments/assets/e28b6732-7021-4f39-bac2-4fb05ada94c3
 
