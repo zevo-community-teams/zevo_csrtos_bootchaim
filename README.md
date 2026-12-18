@@ -2,6 +2,10 @@
 
 ---
 
+<img width="832" height="448" alt="OHZ0NJih" src="https://github.com/user-attachments/assets/b28a782e-83d3-4e19-9e7f-2862e41947ef" />
+
+---
+
 <img width="1920" height="1002" alt="EscapetoFreedom-22" src="https://github.com/user-attachments/assets/97fa93e9-711e-4d14-8892-92b2540a87f6" />
 
 ---
@@ -25,10 +29,6 @@ https://www.gnu.org/software/hurd/hurd/running/distrib.html
 ### The Gnu Operation System Source
 
 <h3>https://ftp.gnu.org/gnu/</h3>
-
----
-
-<img width="832" height="448" alt="OHZ0NJih" src="https://github.com/user-attachments/assets/b28a782e-83d3-4e19-9e7f-2862e41947ef" />
 
 ---
 
