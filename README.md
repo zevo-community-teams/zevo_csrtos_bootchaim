@@ -1,9 +1,5 @@
 ### The Zevo Spiking and Gnu Hurd Teams Collaborators 
 
-<h3>https://static.fsf.org/nosvn/videos/escape-to-freedom/videos/escape-to-freedom-720p.webm</h3>
-                                                                                                
----
-
 ### The Gnu Operation System
 
 <h3>https://www.gnu.org/</h3>
