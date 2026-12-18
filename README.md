@@ -20,7 +20,7 @@
 
 ---
 
-### GNU Free System Distribution Guidelines (GNU FSDG)
+### The GNU Free System Distribution Guidelines (GNU FSDG)
 
 https://www.gnu.org/software/hurd/hurd/running/distrib.html
 
