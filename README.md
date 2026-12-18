@@ -6,13 +6,13 @@
 
 ---
 
-<img width="1920" height="1002" alt="EscapetoFreedom-22" src="https://github.com/user-attachments/assets/97fa93e9-711e-4d14-8892-92b2540a87f6" />
+### The GNU OS FSF Project
 
 ---
 
-### The GNU Mach Microkernel Reference Manual
+<img width="1920" height="1002" alt="EscapetoFreedom-22" src="https://github.com/user-attachments/assets/97fa93e9-711e-4d14-8892-92b2540a87f6" />
 
-<h3>https://www.gnu.org/software/hurd/gnumach-doc/mach.pdf</h3>
+---
 
 ### The Gnu Operation System
 
@@ -29,6 +29,12 @@ https://www.gnu.org/software/hurd/hurd/running/distrib.html
 ### The Gnu Operation System Source
 
 <h3>https://ftp.gnu.org/gnu/</h3>
+
+---
+
+### The GNU Mach Microkernel Reference Manual
+
+<h3>https://www.gnu.org/software/hurd/gnumach-doc/mach.pdf</h3>
 
 ---
 
