@@ -6,7 +6,7 @@
 
 ---
 
-### The GNU FSF OS Project
+### The Project FSF GNU OS 
 
 ---
 
