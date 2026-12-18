@@ -1,4 +1,4 @@
-### The Zevo Spiking and Gnu Hurd Teams Collaborators 
+### The Zevo Spiking Operation System Teams and Gnu Operation System Teams  
 
 ---
 
