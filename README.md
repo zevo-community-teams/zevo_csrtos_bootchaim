@@ -1,4 +1,4 @@
-### The Zevo Spiking and Gnu Hurd Team Members Collaborators 
+### The Zevo Spiking and Gnu Hurd Teams Collaborators 
 
 ---
 
