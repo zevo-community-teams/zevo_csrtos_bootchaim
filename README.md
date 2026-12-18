@@ -14,7 +14,7 @@
 
 ---
 
-### The Gnu Operation System
+### The Gnu Operation System Anchored on Mach Microkernel
 
 <h3>https://www.gnu.org/</h3>
 
@@ -26,7 +26,7 @@ https://www.gnu.org/software/hurd/hurd/running/distrib.html
 
 ---
 
-### The Gnu Operation System Source
+### The Gnu Operation System Source Anchored on Mach Microkernel
 
 <h3>https://ftp.gnu.org/gnu/</h3>
 
