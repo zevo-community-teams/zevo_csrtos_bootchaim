@@ -1,8 +1,20 @@
 ### The Zevo Spiking and Gnu Hurd Teams Collaborators 
 
+---
+
+### The GNU Mach Microkernel Reference Manual
+
+<h3>https://www.gnu.org/software/hurd/gnumach-doc/mach.pdf</h3>
+
 ### The Gnu Operation System
 
 <h3>https://www.gnu.org/</h3>
+
+---
+
+### GNU Free System Distribution Guidelines (GNU FSDG)
+
+https://www.gnu.org/software/hurd/hurd/running/distrib.html
 
 ---
 
