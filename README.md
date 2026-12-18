@@ -2,6 +2,18 @@
 
 ---
 
+### The Gnu Operation System
+
+<h3>https://www.gnu.org/</h3>
+
+---
+
+### The Gnu Operation System Source
+
+<h3>https://ftp.gnu.org/gnu/</h3>
+
+---
+
 <img width="832" height="448" alt="OHZ0NJih" src="https://github.com/user-attachments/assets/b28a782e-83d3-4e19-9e7f-2862e41947ef" />
 
 ---
