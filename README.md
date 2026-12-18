@@ -22,14 +22,6 @@
 
 ---
 
-### The GNU Free System Distribution Guidelines (GNU FSDG)
-
----
-
-<h3>https://www.gnu.org/software/hurd/hurd/running/distrib.html</h3>
-
----
-
 ### The Gnu Operation System Source Anchored on Mach Microkernel
 
 ---
@@ -43,6 +35,14 @@
 ---
 
 <h3>https://www.gnu.org/software/hurd/gnumach-doc/mach.pdf</h3>
+
+---
+
+### The GNU Free System Distribution Guidelines (GNU FSDG)
+
+---
+
+<h3>https://www.gnu.org/software/hurd/hurd/running/distrib.html</h3>
 
 ---
 
