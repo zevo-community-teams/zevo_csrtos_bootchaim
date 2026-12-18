@@ -1,4 +1,8 @@
-### The Zevo Spiking Operation System Teams and Gnu Operation System Teams  
+### The Zevo Spiking Operation System Teams Collaborators  
+
+---
+
+<img width="1920" height="1002" alt="EscapetoFreedom-22" src="https://github.com/user-attachments/assets/97fa93e9-711e-4d14-8892-92b2540a87f6" />
 
 ---
 
