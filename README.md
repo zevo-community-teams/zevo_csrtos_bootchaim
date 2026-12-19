@@ -70,6 +70,21 @@
 
 ---
 
+## AMD64 Architecture Programmer’s Manual
+
+---
+
+<h3>https://docs.amd.com/search/all?query=AMD64+Architecture+Programmer%25E2%2580%2599s+Manual&content-lang=en-US</h3>
+
+
+## Intel® 64 and IA-32 Architectures Software Developer Manuals
+
+---
+
+<h3>https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html</h3>
+
+---
+
 https://github.com/user-attachments/assets/e28b6732-7021-4f39-bac2-4fb05ada94c3
 
 ---
