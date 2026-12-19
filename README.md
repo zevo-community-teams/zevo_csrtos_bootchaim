@@ -30,7 +30,7 @@
 
 ---
 
-<h3>https://ftp.gnu.org/gnu/</h3>
+<h3>https://cgit.git.savannah.gnu.org/cgit/hurd/gnumach.git/</h3>
 
 ---
 
