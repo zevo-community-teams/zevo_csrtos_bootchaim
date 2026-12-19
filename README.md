@@ -58,6 +58,18 @@
 
 ---
 
+### System V Application Binary Interface AMD64
+
+---
+
+<h3>Architecture Processor Supplement(With LP64 and ILP32 Programming Models)Version 1.0</h3>
+
+---
+
+<h3>http://man6.org/lib/pdfjs/web/viewer.html?file=/blog/PdfFile/x86-64-psABI-1.0.pdf</h3>
+
+---
+
 https://github.com/user-attachments/assets/e28b6732-7021-4f39-bac2-4fb05ada94c3
 
 ---
