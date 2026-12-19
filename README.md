@@ -58,11 +58,11 @@
 
 ---
 
-### System V Application Binary Interface AMD64
+### System V Application Binary Interface AMD64 - Version 1.0
 
 ---
 
-<h3>Architecture Processor Supplement(With LP64 and ILP32 Programming Models)Version 1.0</h3>
+<h3>Architecture Processor Supplement within LP64 and ILP32 Programming Models</h3>
 
 ---
 
