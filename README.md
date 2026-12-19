@@ -58,6 +58,14 @@
 
 ---
 
+## AMD64 Architecture Programmer’s Manual
+
+---
+
+<h3>https://docs.amd.com/search/all?query=AMD64+Architecture+Programmer%25E2%2580%2599s+Manual&content-lang=en-US</h3>
+
+---
+
 ### System V Application Binary Interface AMD64 - Version 1.0
 
 ---
@@ -69,13 +77,6 @@
 <h3>http://man6.org/lib/pdfjs/web/viewer.html?file=/blog/PdfFile/x86-64-psABI-1.0.pdf</h3>
 
 ---
-
-## AMD64 Architecture Programmer’s Manual
-
----
-
-<h3>https://docs.amd.com/search/all?query=AMD64+Architecture+Programmer%25E2%2580%2599s+Manual&content-lang=en-US</h3>
-
 
 ## Intel® 64 and IA-32 Architectures Software Developer Manuals
 
