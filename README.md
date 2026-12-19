@@ -1,4 +1,4 @@
-### The Zevo Spiking GNU Operation System Teams Collaborators  
+### The Spiking GNU Operation System Teams Collaborators  
 
 ---
 
